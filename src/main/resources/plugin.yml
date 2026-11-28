@@ -1,0 +1,17 @@
+name: LobbySystem
+version: 1.0.0
+main: cz.server.lobbysystem.LobbySystemPlugin
+api-version: '26.2'
+author: Claude
+description: Kompletní systém pro lobby - scoreboard, double jump a itemy v inventáři, vše podle configu
+
+commands:
+  lobbysystem:
+    description: Správa pluginu LobbySystem
+    usage: /<command> <reload|apply>
+    aliases: [lobby, ls]
+
+permissions:
+  lobbysystem.admin:
+    description: Může spravovat LobbySystem (reload configu apod.)
+    default: op

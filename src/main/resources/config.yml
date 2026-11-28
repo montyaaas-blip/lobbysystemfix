@@ -1,0 +1,97 @@
+# ============================================================
+#  LobbySystem - kompletní nastavení
+# ============================================================
+
+# Seznam světů, ve kterých má tenhle systém fungovat (scoreboard, double jump,
+# itemy, uvítání). Prázdný seznam [] znamená "ve všech světech".
+worlds:
+  - Christmas
+
+# ------------------------------------------------------------
+#  Scoreboard (postranní tabulka)
+# ------------------------------------------------------------
+scoreboard:
+  enabled: true
+  title: "<gold><bold>✦ SERVER ✦"
+
+  # Řádky scoreboardu, shora dolů. Podporované placeholdery:
+  #   {player} - jméno hráče
+  #   {online} - počet hráčů online
+  #   {max}    - maximální počet slotů na serveru
+  #   {world}  - jméno světa, ve kterém hráč stojí
+  #   {date}   - dnešní datum (d.M.yyyy)
+  #   {time}   - aktuální čas (HH:mm)
+  lines:
+    - " "
+    - "<white>Hráč: <yellow>{player}"
+    - "<white>Online: <green>{online}</green><gray>/</gray><white>{max}"
+    - " "
+    - "<white>Datum: <aqua>{date}"
+    - "<white>Čas: <aqua>{time}"
+    - "  "
+    - "<gray>play.tvujserver.cz"
+
+  # Jak často (v tících, 20 = 1 sekunda) se řádky scoreboardu přepočítají.
+  refresh-ticks: 20
+
+# ------------------------------------------------------------
+#  Double jump (dvojitý skok mezerníkem)
+# ------------------------------------------------------------
+doublejump:
+  enabled: true
+
+  # Minimální prodleva mezi dvěma double jumpy (v milisekundách)
+  cooldown-ms: 1000
+
+  # Síla odrazu - nahoru a dopředu (ve směru pohledu hráče)
+  up-velocity: 0.9
+  forward-velocity: 1.0
+
+  # Double jump nezpůsobí fall damage z téhle "umělé" výšky
+  no-fall-damage: true
+
+  sound: true
+  particles: true
+
+  # Zpráva po double jumpu. Prázdný text = nic neposílat.
+  message: "<aqua>➶ Double jump!"
+
+# ------------------------------------------------------------
+#  Itemy v inventáři (lobby kit)
+# ------------------------------------------------------------
+# Hráč je dostane automaticky při vstupu do nastaveného světa, nejdou zahodit,
+# přesunout ani vyměnit a při odchodu ze světa (nebo odpojení) zase zmizí.
+#
+# action může být:
+#   "command" - spustí příkaz JAKO HRÁČ (bez lomítka), např. "rdmenu"
+#   "console" - spustí příkaz JAKO KONZOLE, %player% se nahradí jménem hráče
+#   "message" - jen pošle hráči zprávu
+items:
+  - slot: 0
+    material: COMPASS
+    name: "<green><bold>☰ Menu"
+    lore:
+      - "<gray>Klikni pro otevření menu"
+    action: command
+    command: "rdmenu"
+
+  - slot: 8
+    material: NETHER_STAR
+    name: "<aqua><bold>✦ Informace"
+    lore:
+      - "<gray>Klikni pro info o serveru"
+    action: message
+    message: "<yellow>Tady si časem doplň, co chceš, aby tenhle item dělal."
+
+# ------------------------------------------------------------
+#  Uvítání při vstupu do lobby (join i přechod světem)
+# ------------------------------------------------------------
+welcome:
+  enabled: true
+  title: "<gold><bold>Vítej!"
+  subtitle: "<white>{player}"
+  title-fade-in-ticks: 10
+  title-stay-ticks: 40
+  title-fade-out-ticks: 10
+  messages:
+    - "<gray>Vítej, <yellow>{player}</yellow>!"
